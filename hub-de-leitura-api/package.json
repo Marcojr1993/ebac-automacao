@@ -1,0 +1,23 @@
+{
+  "name": "hub-de-leitura-api-teste",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run --browser chrome",
+    "report": "npx allure serve --clean allure-results",
+    "report:generate": "npx allure generate --clean allure-results --output allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cypress": "^15.9.0",
+    "cypress-plugin-api": "^2.11.2"
+  },
+  "devDependencies": {
+    "allure-cypress": "^3.0.0",
+    "allure-commandline": "^2.30.0"
+  }
+}

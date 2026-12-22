@@ -1,0 +1,25 @@
+{
+  "name": "teste-ebac-ui",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run --browser chrome",
+    "cy:dash": "npx cypress run --record --key 03ba1bdc-4373-4d88-9ea4-3f9a985eb859"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marcojr1993/teste-ebac-ui.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Marcojr1993/teste-ebac-ui/issues"
+  },
+  "homepage": "https://github.com/Marcojr1993/teste-ebac-ui#readme",
+  "dependencies": {
+    "@faker-js/faker": "^8.3.1",
+    "cypress": "^13.6.0"
+  }
+}
