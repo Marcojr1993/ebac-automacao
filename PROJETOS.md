@@ -1,8 +1,9 @@
 # Meus projetos da EBAC
 
 Juntei aqui os exercícios de automação que fiz no curso de
-Engenharia de Qualidade de Software da EBAC, pra ficar tudo em
-um lugar só.
+Engenharia de Qualidade de Software da EBAC, em vista de
+unificar tudo em um mesmo diretório, pra ficar mais fácil de
+acessar e avaliar.
 
 - Na raiz está o projeto de testes E2E da loja EBAC Shop.
 - Na pasta `hub-de-leitura-api` estão os testes de API do
