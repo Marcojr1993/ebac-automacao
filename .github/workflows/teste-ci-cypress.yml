@@ -1,0 +1,46 @@
+name: teste-ci-cypress
+permissions:
+  contents: write
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hub-de-leitura-api
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: npm install
+      - name: Subir API Hub de Leitura
+        run: |
+          git clone https://github.com/EBAC-QE/hub-de-leitura-api.git
+          cd hub-de-leitura-api && npm install && npm start &
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:3000 > /dev/null; then
+              echo "API no ar"
+              break
+            fi
+            echo "Aguardando a API subir..."
+            sleep 2
+          done
+      - name: Executar testes
+        run: npm test
+      - name: Gerar relatório Allure
+        if: always()
+        run: npm run report:generate
+      - name: Publicar relatório no GH Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./hub-de-leitura-api/allure-report
