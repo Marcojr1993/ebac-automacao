@@ -25,7 +25,9 @@ describe('GET - Teste de API - Catálogo de Livros', () => {
             expect(response.body.books.length).to.be.at.most(5)
             expect(response.body.books[0]).to.have.property('id')
             expect(response.body.books[0]).to.have.property('title')
-            expect(response.body.books[0].category).to.equal('Ficção')
+            response.body.books.forEach(livro => {
+                expect(livro.category).to.equal('Ficção')
+            })
         })
     });
 
@@ -86,6 +88,7 @@ describe('POST - Teste de API - Catálogo de Livros', () => {
             failOnStatusCode: false
         }).should(response => {
             expect(response.status).to.equal(400)
+            expect(response.body.message).to.equal('"title" is not allowed to be empty')
         })
     });
 
@@ -133,6 +136,16 @@ describe('PUT - Teste de API - Catálogo de Livros', () => {
                 }
             }).should(response => {
                 expect(response.status).to.equal(200)
+                expect(response.body.message).to.equal('Livro atualizado com sucesso.')
+            })
+
+            cy.api({
+                method: 'GET',
+                url: 'books/' + id,
+                headers: { 'Authorization': token }
+            }).should(response => {
+                expect(response.status).to.equal(200)
+                expect(response.body.book.title).to.equal('Livro Atualizado')
             })
         })
     });
@@ -168,6 +181,17 @@ describe('DELETE - Teste de API - Catálogo de Livros', () => {
                 headers: { 'Authorization': token }
             }).should(response => {
                 expect(response.status).to.equal(200)
+                expect(response.body.message).to.equal('Livro deletado com sucesso.')
+            })
+
+            cy.api({
+                method: 'GET',
+                url: `books/${id}`,
+                headers: { 'Authorization': token },
+                failOnStatusCode: false
+            }).should(response => {
+                expect(response.status).to.equal(404)
+                expect(response.body.message).to.equal('Livro não encontrado.')
             })
         })
     });
